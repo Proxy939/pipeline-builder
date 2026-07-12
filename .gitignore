@@ -1,25 +1,36 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Frontend dependencies
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+# Frontend testing
+frontend/coverage/
 
-# testing
-/coverage
+# Frontend production
+frontend/build/
 
-# production
-/build
+# Backend dependencies / virtual environment
+backend/venv/
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
 
-# misc
+# Logs
+*.log
+frontend/*.log
+backend/*.log
+
+# Miscellaneous
 .DS_Store
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-*.log
-
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+backend/.env.local
+backend/.env.development.local
+backend/.env.test.local
+backend/.env.production.local

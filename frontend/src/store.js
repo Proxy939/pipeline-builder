@@ -198,7 +198,10 @@ export const useStore = create((set, get) => ({
         set({
             nodes: get().nodes.map((node) => {
                 if (node.id === nodeId) {
-                    node.data = { ...node.data, [fieldName]: fieldValue };
+                    return {
+                        ...node,
+                        data: { ...node.data, [fieldName]: fieldValue },
+                    };
                 }
                 return node;
             }),
@@ -225,22 +228,21 @@ export const useStore = create((set, get) => ({
             }
         });
 
-        let queue = nodes.filter(node => inDegree[node.id] === 0).map(node => node.id);
+        const queue = nodes.filter(node => inDegree[node.id] === 0).map(node => node.id);
         const levels = {};
         queue.forEach(id => {
             levels[id] = 0;
         });
 
-        const visited = new Set();
         while (queue.length > 0) {
             const curr = queue.shift();
-            if (visited.has(curr)) continue;
-            visited.add(curr);
-
             const currLevel = levels[curr] || 0;
             adjacency[curr].forEach(neighbor => {
                 levels[neighbor] = Math.max(levels[neighbor] || 0, currLevel + 1);
-                queue.push(neighbor);
+                inDegree[neighbor] -= 1;
+                if (inDegree[neighbor] === 0) {
+                    queue.push(neighbor);
+                }
             });
         }
 

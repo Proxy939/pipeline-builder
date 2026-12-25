@@ -80,8 +80,8 @@ def check_is_dag(nodes, edges):
             if in_degree[neighbour] == 0:
                 queue.append(neighbour)
 
-    # If we visited every node, there was no cycle
-    return visited_count == len(nodes)
+    # If we visited every unique node, there was no cycle
+    return visited_count == len(in_degree)
 
 
 # ---------- Routes ----------
